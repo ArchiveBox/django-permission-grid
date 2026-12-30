@@ -1,0 +1,58 @@
+.permission-list {
+    width: 100%;
+    max-width: 680px;
+    min-width: 0;
+    container-type: inline-size;
+    font: 500 13px/1.35 var(--font-family-primary, "Open Sans", Arial, sans-serif);
+    color: light-dark(#26364c, var(--ink, #f4f0e6));
+}
+.permission-list input[type=search] {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 6px 10px;
+    height: 34px;
+    font-size: 13px;
+    border: 1px solid light-dark(#d8e0e9, var(--line, #313131));
+    border-radius: 8px;
+}
+.permission-list .permission-row:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid light-dark(#e8edf3, var(--line, #313131));
+}
+.permission-list .permission-row:last-child { border: 0; }
+.permission-model { font-weight: 600; overflow-wrap: anywhere; }
+.permission-model small { display: block; color: light-dark(#61738b, var(--muted, #bcb8b0)); font-size: 11px; font-weight: 400; }
+.permission-actions { display: flex; flex-wrap: wrap; gap: 4px; flex-shrink: 0; }
+.permission-list .permission-actions label:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 74px;
+    height: 32px;
+    margin: 0;
+    padding: 0 6px;
+    border: 1px solid light-dark(#d7e0eb, var(--line, #313131));
+    border-radius: 8px;
+    background: var(--paper, light-dark(#fff, #1e1e1e));
+    color: light-dark(#42536a, var(--muted, #bcb8b0));
+    font: 500 12px/1 var(--font-family-primary, "Open Sans", Arial, sans-serif);
+    cursor: pointer;
+    &:hover { border-color: light-dark(#9e5470, #ef91a6); }
+    &:has(:checked) { background: light-dark(#f9edf1, var(--base, #181818)); border-color: light-dark(#e4bdcc, var(--line, #313131)); color: light-dark(#851e46, #ef91a6); }
+    & input { width: 14px; height: 14px; margin: 0; cursor: inherit; accent-color: light-dark(#862447, #ef91a6); }
+    @container (max-width: 560px) { min-width: 0; padding: 0 2px; height: 36px; }
+    @container (max-width: 365px) { flex-direction: column; gap: 3px; height: 46px; }
+}
+@container (max-width: 560px) {
+    .permission-list .permission-row:not([hidden]) { align-items: stretch; flex-direction: column; }
+    .permission-actions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .permission-model small { display: inline; margin-left: 8px; }
+}

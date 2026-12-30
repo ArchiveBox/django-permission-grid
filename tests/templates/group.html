@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Group permissions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ form.media }}
+    <style>
+        body { font: 16px system-ui, sans-serif; margin: 24px; color: #233548; }
+        h1 { font-size: 21px; margin: 0 0 18px; }
+        button { background: #417690; color: white; border: 0; border-radius: 4px; padding: 8px 16px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>{{ form.instance.name }} permissions</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.permissions.errors }}
+        {{ form.permissions }}
+        <button type="submit">Save permissions</button>
+    </form>
+</body>
+</html>
