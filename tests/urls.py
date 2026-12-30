@@ -3,7 +3,7 @@ from django.contrib.auth.models import Group, Permission
 from django.shortcuts import redirect, render
 from django.urls import path
 
-from django_permission_widget.widgets import PermissionWidget
+from django_permission_grid.widgets import PermissionWidget
 
 
 class GroupForm(forms.ModelForm):

@@ -1,5 +1,5 @@
 [project]
-name = "django-permission-widget"
+name = "django-permission-grid"
 version = "0.1.0"
 description = "A searchable permissions widget for Django forms"
 readme = "README.md"
@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.urls]
-Source = "https://github.com/ArchiveBox/django-permission-widget"
+Source = "https://github.com/ArchiveBox/django-permission-grid"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff", "pytest-django", "playwright"]

@@ -30,10 +30,10 @@ class PermissionWidget(forms.CheckboxSelectMultiple):
         for row in rows.values():
             row["options"].sort(key=lambda item: list(actions).index(item["action"]) if item["action"] in actions else len(actions))
         return render_to_string(
-            "django_permission_widget/permissions.html",
+            "django_permission_grid/permissions.html",
             {"rows": sorted(rows.values(), key=lambda row: row["model"])},
         )
 
     class Media:
-        css: ClassVar = {"all": ["django_permission_widget/permissions.css"]}
-        js = ("django_permission_widget/permissions.js",)
+        css: ClassVar = {"all": ["django_permission_grid/permissions.css"]}
+        js = ("django_permission_grid/permissions.js",)
