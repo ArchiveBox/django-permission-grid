@@ -5,7 +5,11 @@ from django.template.loader import render_to_string
 
 
 class PermissionWidget(forms.CheckboxSelectMultiple):
-    """Keep Django's field, option IDs and validation. Group its choices by content type."""
+    """Use this widget on a `ModelMultipleChoiceField` backed by Django's `Permission` records.
+
+    Django groups the current selection by model. Checking **All** toggles the four standard actions for that model.
+    On submit, the field checks each selected permission ID against its queryset before your form saves changes.
+    """
 
     def render(self, name, value, attrs=None, renderer=None):
         rows = {}

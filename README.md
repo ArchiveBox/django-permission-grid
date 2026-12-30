@@ -69,3 +69,14 @@ flowchart LR
 <img src="docs/images/search.png" alt="Searching for flat on a phone shows three selected actions and Delete unchecked" width="390">
 
 [Django permissions](https://docs.djangoproject.com/en/5.2/topics/auth/default/#permissions-and-authorization) · django-guardian ([PyPI](https://pypi.org/project/django-guardian/), [GitHub](https://github.com/django-guardian/django-guardian))
+
+## API Reference
+
+### `PermissionWidget`
+
+[`from django_permission_grid.widgets import PermissionWidget`](django_permission_grid/widgets.py#L7)
+
+Use this widget on a `ModelMultipleChoiceField` backed by Django's `Permission` records.
+
+Django groups the current selection by model. Checking **All** toggles the four standard actions for that model.
+On submit, the field checks each selected permission ID against its queryset before your form saves changes.
