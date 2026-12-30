@@ -68,4 +68,4 @@ flowchart LR
 
 <img src="docs/images/search.png" alt="Searching for flat on a phone shows three selected actions and Delete unchecked" width="390">
 
-[Django permissions](https://docs.djangoproject.com/en/5.2/topics/auth/default/#permissions-and-authorization) · [ArchiveBox user admin](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/admin_users.py) · django-guardian ([PyPI](https://pypi.org/project/django-guardian/), [GitHub](https://github.com/django-guardian/django-guardian))
+[Django permissions](https://docs.djangoproject.com/en/5.2/topics/auth/default/#permissions-and-authorization) · django-guardian ([PyPI](https://pypi.org/project/django-guardian/), [GitHub](https://github.com/django-guardian/django-guardian))
