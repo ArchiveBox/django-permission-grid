@@ -29,6 +29,11 @@ def test_group_permissions(live_server):
         sites.get_by_label("View").check()
         pages.get_by_label("All").check()
         expect(pages.get_by_role("checkbox", checked=True)).to_have_count(5)
+        if output := os.getenv("SCREENSHOT_DIR"):
+            folder = Path(output)
+            folder.mkdir(parents=True, exist_ok=True)
+            page.mouse.move(0, 0)
+            pages.screenshot(path=folder / "all.png")
         pages.get_by_label("Delete").uncheck()
         expect(pages.get_by_label("All")).to_have_js_property("indeterminate", True)
         search = page.get_by_role("searchbox")
@@ -40,9 +45,7 @@ def test_group_permissions(live_server):
         expect(search).to_have_value("")
         expect(pages.get_by_label("Edit")).to_be_checked()
         expect(sites.get_by_label("View")).to_be_checked()
-        if output := os.getenv("SCREENSHOT_DIR"):
-            folder = Path(output)
-            folder.mkdir(parents=True, exist_ok=True)
+        if output:
             page.mouse.move(0, 0)
             page.screenshot(path=folder / "permissions.png", full_page=True)
         page.set_viewport_size({"width": 390, "height": 268})
