@@ -4,7 +4,11 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🔐 Display Django permissions as a grid with one row per model, the kind of record a user can work with. Administrators can review which actions a user or group can take without scanning a long list of individual permissions.
+🔐 **Edit user and group permissions in a Django form.** Each row shows one type of record, such as a page or a site. Compare what an editor can do across the whole site before saving.
+
+- **View, Add, Edit, Delete** appear in the same order for each model. **Edit** corresponds to Django’s `change` permission.
+- **All** appears when the row includes all four standard actions and toggles them together. A dash shows a partial selection. Custom permissions stay independent.
+- **Find a model or action** searches model names, app labels and actions when the grid has more than six rows. Checked permissions stay selected while you search.
 
 ![The Editors group can view, add and edit flat pages and view sites. Delete stays unchecked.](https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/permissions.png)
 
@@ -49,26 +53,31 @@
 5. **Form body**
 
    ```django
-   {% csrf_token %}
-   {{ form.permissions.errors }}
-   {{ form.permissions }}
+   <form method="post">
+       {% csrf_token %}
+       {{ form.permissions.errors }}
+       {{ form.permissions }}
+       <button type="submit">Save permissions</button>
+   </form>
    ```
 
-```mermaid
-flowchart LR
-    A["Allowed permissions"] --> B["Group by model"] --> C["Choose actions"] --> D["Validate selection"]
-```
+6. **[Edit an existing group](https://github.com/ArchiveBox/django-permission-grid/blob/main/tests/urls.py)** · inside a view authorized to manage the group
 
-- The field’s `queryset` limits which permissions the administrator can grant.
-- With more than six models, search by model, app or action. Hidden rows keep their selections.
+   ```python
+   form = GroupForm(request.POST or None, instance=group)
+   if form.is_valid():
+       form.save()
+   ```
 
 ![All four built-in Flat pages permissions checked with All](https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/all.png)
 
-**All** toggles View, Add, Edit and Delete together. A dash indicates a partial selection. Custom permissions stay independent.
+For the Editors group, check **All** on Flat pages and clear **Delete**. Search for Sites and check **View**. Save both changes together.
 
 <img src="https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/search.png" alt="Searching for flat on a phone shows three selected actions and Delete unchecked" width="390">
 
 [Django permissions](https://docs.djangoproject.com/en/5.2/topics/auth/default/#permissions-and-authorization) · django-guardian ([PyPI](https://pypi.org/project/django-guardian/), [GitHub](https://github.com/django-guardian/django-guardian))
+
+[ArchiveBox user and group forms](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/admin_users.py)
 
 ## API Reference
 
@@ -76,18 +85,17 @@ flowchart LR
 
 ### `django_permission_grid/permissions.html`
 
-Render the field and `{{ form.media }}` in your [form template](https://github.com/ArchiveBox/django-permission-grid/blob/main/tests/templates/group.html).
-[`PermissionWidget`](#permissionwidget) builds `rows` for the [grid](https://github.com/ArchiveBox/django-permission-grid/blob/main/django_permission_grid/templates/django_permission_grid/permissions.html)
-with the model, app and checkbox options for each row.
-
-With more than six rows, the browser shows a search box. Filtering hides rows while preserving their checked values
-for the next form submission.
+The [grid](https://github.com/ArchiveBox/django-permission-grid/blob/main/django_permission_grid/templates/django_permission_grid/permissions.html) shows the app label below each model name. The [form template](https://github.com/ArchiveBox/django-permission-grid/blob/main/tests/templates/group.html) includes `{{ form.media }}` for search and the **All** shortcut.
 
 ### `PermissionWidget`
 
 [`from django_permission_grid.widgets import PermissionWidget`](https://github.com/ArchiveBox/django-permission-grid/blob/main/django_permission_grid/widgets.py#L7)
 
-Use this widget on a `ModelMultipleChoiceField` backed by Django's `Permission` records.
+Use a `ModelMultipleChoiceField` named `permissions` for a group or `user_permissions` for a user’s direct permissions. Set the field’s queryset before validation to choose which permissions appear and which IDs Django accepts.
 
-Django groups the current selection by model. Checking **All** toggles the four standard actions for that model.
-On submit, the field checks each selected permission ID against its queryset before your form saves changes.
+```python
+# Limit a new page editors group's choices to the flat pages app.
+form = GroupForm(instance=Group(name="Page editors"))
+allowed = Permission.objects.filter(content_type__app_label="flatpages")
+form.fields["permissions"].queryset = allowed.select_related("content_type")
+```
