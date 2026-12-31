@@ -6,7 +6,7 @@
 
 🔐 Display Django permissions as a grid with one row per model, the kind of record a user can work with. Administrators can review which actions a user or group can take without scanning a long list of individual permissions.
 
-![The Editors group can view, add and edit flat pages and view sites. Delete stays unchecked.](docs/images/permissions.png)
+![The Editors group can view, add and edit flat pages and view sites. Delete stays unchecked.](https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/permissions.png)
 
 1. **Install**
 
@@ -40,7 +40,7 @@
            fields = ("permissions",)
    ```
 
-4. **[Form template](tests/templates/group.html) · page head**
+4. **[Form template](https://github.com/ArchiveBox/django-permission-grid/blob/main/tests/templates/group.html) · page head**
 
    ```django
    {{ form.media }}
@@ -62,11 +62,11 @@ flowchart LR
 - The field’s `queryset` limits which permissions the administrator can grant.
 - With more than six models, search by model, app or action. Hidden rows keep their selections.
 
-![All four built-in Flat pages permissions checked with All](docs/images/all.png)
+![All four built-in Flat pages permissions checked with All](https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/all.png)
 
 **All** toggles View, Add, Edit and Delete together. A dash indicates a partial selection. Custom permissions stay independent.
 
-<img src="docs/images/search.png" alt="Searching for flat on a phone shows three selected actions and Delete unchecked" width="390">
+<img src="https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/search.png" alt="Searching for flat on a phone shows three selected actions and Delete unchecked" width="390">
 
 [Django permissions](https://docs.djangoproject.com/en/5.2/topics/auth/default/#permissions-and-authorization) · django-guardian ([PyPI](https://pypi.org/project/django-guardian/), [GitHub](https://github.com/django-guardian/django-guardian))
 
@@ -76,8 +76,8 @@ flowchart LR
 
 ### `django_permission_grid/permissions.html`
 
-Render the field and `{{ form.media }}` in your [form template](tests/templates/group.html).
-[`PermissionWidget`](#permissionwidget) builds `rows` for the [grid](django_permission_grid/templates/django_permission_grid/permissions.html)
+Render the field and `{{ form.media }}` in your [form template](https://github.com/ArchiveBox/django-permission-grid/blob/main/tests/templates/group.html).
+[`PermissionWidget`](#permissionwidget) builds `rows` for the [grid](https://github.com/ArchiveBox/django-permission-grid/blob/main/django_permission_grid/templates/django_permission_grid/permissions.html)
 with the model, app and checkbox options for each row.
 
 With more than six rows, the browser shows a search box. Filtering hides rows while preserving their checked values
@@ -85,7 +85,7 @@ for the next form submission.
 
 ### `PermissionWidget`
 
-[`from django_permission_grid.widgets import PermissionWidget`](django_permission_grid/widgets.py#L7)
+[`from django_permission_grid.widgets import PermissionWidget`](https://github.com/ArchiveBox/django-permission-grid/blob/main/django_permission_grid/widgets.py#L7)
 
 Use this widget on a `ModelMultipleChoiceField` backed by Django's `Permission` records.
 
