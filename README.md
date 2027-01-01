@@ -90,7 +90,7 @@ The [grid](https://github.com/ArchiveBox/django-permission-grid/blob/main/django
 
 [`from django_permission_grid.widgets import PermissionWidget`](https://github.com/ArchiveBox/django-permission-grid/blob/main/django_permission_grid/widgets.py#L7)
 
-```text
+```python
 class PermissionWidget(forms.CheckboxSelectMultiple):
     def render(self, name, value, attrs=None, renderer=None): ...
 ```
