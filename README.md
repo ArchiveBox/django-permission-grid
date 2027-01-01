@@ -4,11 +4,12 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🔐 **Edit user and group permissions in a Django form.** Each row shows one type of record, such as a page or a site. Compare what an editor can do across the whole site before saving.
+🔐 **Review and edit Django user and group permissions in a single grid.**
 
-- **View, Add, Edit, Delete** appear in the same order for each model. **Edit** corresponds to Django’s `change` permission.
-- **All** appears when the row includes all four standard actions and toggles them together. A dash shows a partial selection. Custom permissions stay independent.
-- **Find a model or action** searches model names, app labels and actions when the grid has more than six rows. Checked permissions stay selected while you search.
+- Compare View, Add, Edit and Delete permissions across record types.
+- Select a whole row or change individual permissions.
+- Search by app, record type or action.
+- Save changes to multiple rows at once.
 
 ![The Editors group can view, add and edit flat pages and view sites. Delete stays unchecked.](https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/permissions.png)
 
@@ -70,8 +71,6 @@
    ```
 
 ![All four built-in Flat pages permissions checked with All](https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/all.png)
-
-For the Editors group, check **All** on Flat pages and clear **Delete**. Search for Sites and check **View**. Save both changes together.
 
 <img src="https://raw.githubusercontent.com/ArchiveBox/django-permission-grid/main/docs/images/search.png" alt="Searching for flat on a phone shows three selected actions and Delete unchecked" width="390">
 
