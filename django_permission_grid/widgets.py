@@ -5,10 +5,16 @@ from django.template.loader import render_to_string
 
 
 class PermissionWidget(forms.CheckboxSelectMultiple):
-    """Use this widget on a `ModelMultipleChoiceField` backed by Django's `Permission` records.
+    """Use a `ModelMultipleChoiceField` named `permissions` for a group or `user_permissions` for a user’s direct
+    permissions. Set the field’s queryset before validation to choose which permissions appear and which IDs
+    Django accepts.
 
-    Django groups the current selection by model. Checking **All** toggles the four standard actions for that model.
-    On submit, the field checks each selected permission ID against its queryset before your form saves changes.
+    ```python
+    # Limit a new page editors group's choices to the flat pages app.
+    form = GroupForm(instance=Group(name="Page editors"))
+    allowed = Permission.objects.filter(content_type__app_label="flatpages")
+    form.fields["permissions"].queryset = allowed.select_related("content_type")
+    ```
     """
 
     def render(self, name, value, attrs=None, renderer=None):

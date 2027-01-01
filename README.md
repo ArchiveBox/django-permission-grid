@@ -90,7 +90,9 @@ The [grid](https://github.com/ArchiveBox/django-permission-grid/blob/main/django
 
 [`from django_permission_grid.widgets import PermissionWidget`](https://github.com/ArchiveBox/django-permission-grid/blob/main/django_permission_grid/widgets.py#L7)
 
-Use a `ModelMultipleChoiceField` named `permissions` for a group or `user_permissions` for a user’s direct permissions. Set the field’s queryset before validation to choose which permissions appear and which IDs Django accepts.
+Use a `ModelMultipleChoiceField` named `permissions` for a group or `user_permissions` for a user’s direct
+permissions. Set the field’s queryset before validation to choose which permissions appear and which IDs
+Django accepts.
 
 ```python
 # Limit a new page editors group's choices to the flat pages app.
